@@ -1,0 +1,146 @@
+\documentclass[a4paper,
+               %boxit,        % check whether paper is inside correct margins
+               %titlepage,    % separate title page
+               %refpage       % separate references
+               %biblatex,     % biblatex is used
+               keeplastbox,   % flushend option: not to un-indent last line in References
+               %nospread,     % flushend option: do not fill with whitespace to balance columns
+               %hyphens,      % allow \url to hyphenate at "-" (hyphens)
+               %xetex,        % use XeLaTeX to process the file
+               %luatex,       % use LuaLaTeX to process the file
+               ]{jacow}
+
+\usepackage{pdfpages,multirow,ragged2e} %
+%\usepackage[inkscapelatex=false]{svg}
+
+\makeatletter%
+	\ifboolexpr{bool{xetex}}
+	 {\renewcommand{\Gin@extensions}{.pdf,%
+	                    .png,.jpg,.bmp,.pict,.tif,.psd,.mac,.sga,.tga,.gif,%
+	                    .eps,.ps,%
+	                    }}{}
+\makeatother
+
+\ifboolexpr{bool{xetex} or bool{luatex}} % test for XeTeX/LuaTeX
+ {}                                      % input encoding is utf8 by default
+ {\usepackage[utf8]{inputenc}}           % switch to utf8
+
+\usepackage[USenglish]{babel}
+
+\begin{document}
+
+\title{Probing Transverse Impedances in the High Frequency Range at the CERN-SPS}
+
+\author{E. de la Fuente\thanks{elena.de.la.fuente.garcia@cern.ch}\textsuperscript{1}, I. Mases\thanks{ingrid.mases.sole@cern.ch}\textsuperscript{2}, H. Bartosik, G, Rumolo, C. Zannini \\ CERN, Geneva, Switzerland\\
+\textsuperscript{1}also at Polytechnic University of Madrid, Madrid, Spain\\
+\textsuperscript{2}also at Goethe University of Frankfurt, Frankfurt am Main, Germany}
+\maketitle
+
+%
+\begin{abstract}
+The SPS transverse impedance model, which includes the major impedance contributions in the machine, can be benchmarked through measurements of the Head-Tail mode zero instability. Since the SPS works above transition energy, the head-tail mode zero is unstable for negative values of chromaticity. The measured instability growth rate is proportional to the real part of the transverse impedance. Studies performed after the LHC Injectors Upgrade (LIU) showed a relevant impedance around 2 GHz with high-gamma transition optics (Q26). This paper presents a comprehensive follow-up to probe the behavior of this beam coupling impedance contribution. Our studies include measurements of instability growth rates in both vertical and horizontal planes, spanning a broad spectrum of negative chromaticity values. To address the uncertainties in the high chromatic frequency range, the SPS Head-Tail monitor data is used to calculate the intrabunch chromatic content through a bi-dimensional frequency domain analysis.
+\end{abstract}
+
+\section{INTRODUCTION}
+In accelerators operating above transition energy, the presence of negative chromaticity $Q'$ leads to the occurrence of Head-Tail instability \cite{burkhardt:epac02}. This instability is primarily driven by the non-zero machine impedance inherent to the accelerator system and is further magnified by the longitudinal oscillations performed by individual particles within the bunch \cite{Sacherer:878457}. The short-range wakefield produced by the leading part of a bunch (head) excites an oscillation of the trailing part (tail) of the same bunch, causing, after several turns, the characteristic exponential growth of the bunch's transverse centroid position \cite{paterson:pac73}.
+
+The instability mode zero growth rate $\tau^{-1}$ is proportional to the real part of the effective driving impedance $Z^\textrm{eff}_{\perp, \textrm{dip}}$ as a function of relative chromaticity $\xi = Q'/Q$~\cite{Chao:book} :
+
+\begin{equation}\label{eq1}
+    \tau^{-1}(\xi) = \pi^{-\frac{3}{2}} \frac{  Re \left [ Z^\textrm{eff}_{\perp, \textrm{dip}}(\xi) \right ] N r_0 c^2 }{8\pi^2 \gamma Q \sigma_z},
+\end{equation}
+where $N$ is the number of protons per bunch, $r_0$ is the electron radius, $c$ is the speed of light, $\gamma$ is the relativistic factor, $Q$ is the betatron tune and $\sigma_z$ is the RMS bunch length. 
+
+Chromaticity can be expressed in terms of chromatic frequency $f_{\xi} = \xi Q f_\textrm{rev} / \eta$. Therefore, studying the instability growth rate for a wide range of negative chromaticities provides information on the frequency dependence of the SPS transverse impedance. The smaller slip factor $\eta = 1/\gamma_t ^2 - 1/\gamma^2$ of the high-gamma transition Q26 optics allows us to explore a wider spectrum of chromatic frequencies. 
+
+Pre-LS2 measurements of head-tail mode zero growth rates are reported in Ref.~\cite{Zannini:2015eqc}. In the framework of the LHC Injectors Upgrade (LIU), a further benchmark of the present impedance model is required. Post-LS2 measurements reported in \cite{delafuente:ipac23-wepl155} showed a relevant impedance around 2 GHz. The trustworthiness of this impedance contribution was hampered by scarce data and the absence of consistent chromaticity measurements at highly negative values. In these studies, the measurements were replicated in the vertical plane and extended to the horizontal plane with a finer negative chromaticity scan. Finally, SPS Head-Tail monitor data is used to estimate the negative chromaticity values, in order to mitigate the uncertainty in the high-frequency regime.
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics*[width=\columnwidth]{THAFP01f1.pdf}
+   \caption{Head tail mode-zero instability observables. (upper-left) Bunch intensity over time. (upper-right) bunch centroid position over time. (lower-left) Intrabunch motion. (lower-right) linear fit slope of MWFT analysis gives the instability growth rate $\tau^{-1}$.}
+   \label{fig:GR}
+\end{figure}
+
+\section{Growth rate measurements}
+
+The measurements were performed with a single-bunch beam with low intensity $2.8\cdot 10^{10}$~p/b. Prior to performing the chromaticity scans, the tunes were set to the nominal operation values, measured, and adjusted with the SPS Laslett correction tool~\cite{MasesSole:2022wlr}, the octupole strengths (LOF and LOD) were set to zero, and the transverse feedback was disabled. Chromaticity measurements were performed with the MultiQ procedure\cite{brüning:epac02-thpri061} to find the small offset between the set value ${Q'}_{knob}$ and the real machine chromaticity, finding $\Delta Q'_{V}=0.07$ and $\Delta Q'_{H}= 0.14$. The chromaticity function is defined following the methodology established in Ref.~\cite{delafuente:ipac23-wepl155}, applying a delay of 1000 ms to avoid sextupole current hysteresis and injection oscillations. 
+
+Figure \ref{fig:GR} shows the main beam properties observed during the measurements. When a negative chromaticity value is applied at 1000ms, the beam becomes unstable, showing sharp intensity losses (Fig.~\ref{fig:GR}, upper-left). If the scan of negative chromaticity is performed in the vertical plane, the bunch vertical centroid position exhibits the expected exponential growth (upper-right). However, if coupling is present between transverse planes, some exponential growth can be observed also in the horizontal plane. To obtain the growth rate from the centroid turn-by-turn positions, the Moving Window Fourier Transform (MWFT) was used, as described in Ref.~\cite{burkhardt:epac02} and \cite{delafuente:ipac23-wepl155}. The final value of the growth rate $\tau^{-1}$ is given by a linear fit of the MWFT logarithmic amplitudes of each transformed window (lower-right). Throughout the negative chromaticity scan, the SPS Head-Tail monitor and Head-Tail viewer\cite{jones:pac01-roab006}  were used to visualize the mode zero pattern (Fig.~\ref{fig:GR}, lower-left) described by the intrabunch particle trajectories. 
+
+\section{Chromaticity estimation from Head-Tail motion}
+
+Chromaticity is defined as the difference in a particle’s tune from the nominal tune due to a difference in its energy from the nominal energy $\Delta Q = Q' \Delta p / p$. Thus, the conventional method to measure positive chromaticities is based on RF modulation of the beam energy \cite{brüning:epac02-thpri061}. For chromaticity below zero, the beam is unstable, and the conventional measurement gives non-reproducible results for $Q'<-0.3$ \cite{delafuente2023measurements}. As an alternative for unstable beams, chromaticity can be deduced from the instability's intrabunch motion using the Head-Tail phase shift technique \cite{jones:pac01-roab006, Steinhagen:1213281}.
+
+The longitudinal motion (change in $\Delta p / p$) is coupled via chromaticity $Q'$ to the transverse motion (change in tune $Q$). When $Q'$ is non-zero, the particle oscillations show a betatron phase modulation that can be described as \cite{Cocq:370134}:
+
+\begin{equation}\label{eq2}\setlength\abovedisplayskip{0pt}
+    y(n) = A\cos\Bigl[2\pi nQ+\overbrace{Q'\frac{\omega_0\hat{\tau}}{\eta}}^{\Delta\psi_{HT}}\cdot \{\cos(2\pi Q_s n)-1\}\Bigr]
+\end{equation}
+where $\omega_0=2 \pi f_{rev}$, $Q_s$ is the synchrotron tune, and $\hat{\tau}$ the position of a given slice within the bunch. This phase modulation is translated to a bunch longitudinal crabbing, whose angle depends on the chromaticity value. 
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics*[width=\columnwidth]{THAFP01f2.pdf}
+   \caption{Head-Tail monitor measurements for different negative chromaticity values over 150 turns.}
+   \label{fig:2DHT}
+\end{figure}
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics*[width=\columnwidth]{THAFP01f3.pdf}
+   \caption{Chromaticity estimation from intrabunch motion using a 2D Fourier analysis.  }
+   \label{fig:2DHTFT}
+\end{figure}
+
+Figure \ref{fig:2DHT} shows Head Tail monitor measurements for different negative chromaticity values. The color code corresponds to the bunch horizontal offset $\Delta_H$ amplitude, where the increasing crabbing angle due to chromaticity is clearly observed. In order to retrieve the chromaticity-dependent phase modulation of the grating, a 2D Fourier analysis can be performed \cite{gonzalez2008digital}, as shown in Fig.~\ref{fig:2DHTFT}. The offset of the fundamental peak located at the betatron frequency determines the head-tail phase shift $\Delta\psi_{HT}=Q'\frac{\omega_0}{\eta}$, which is directly proportional to the chromaticity.
+
+
+\section{Comparison with simulations}
+Simulations of the instability growth rates in the presence of the latest Q26 SPS transverse impedance model's wake \cite{{impedance-web},{CZ:SPSmodels}}, for a wide range of negative chromaticities, have been matched to beam observations using the PyHEADTAIL macroparticle tracking code \cite{OeftigerPyHEADTAIL}. RF modulation technique based measurements of non-linear chromaticity coefficients $Q'',\ Q'''$ were conducted shortly before our studies, finding an average $Q''_H = (61 \pm 0.5) \cdot 10^2$ and $Q'''_H = (-5.5 \pm 1.0) \cdot 10^4$ for the horizontal plane, and $Q''_V = (-54 \pm 1.6) \cdot 10^2$ and $Q'''_V = (33 \pm 2.7) \cdot 10^4$ for the vertical plane.
+
+%The relevant parameters used in the simulations are summarized in Table ~\ref{t1}.
+% \begin{table}[!hbt]
+%    \centering
+%    \caption{PyHEADTAIL parameters for Q26 optics}
+%    \begin{tabular}{p{35mm} m{17mm} m{17mm}}
+%        \toprule
+%        \textbf{Variable, symbol} & \textbf{H plane} & \textbf{V plane}  \\               
+%        \midrule
+%            Intensity, N [$10^{10}$ p/b] & 8.5, 2.8 & 2.8 \\
+%            Betatron tune, $Q$  &  26.13 & 26.18   \\ %[3pt]
+%            Chromaticity, $Q'$ & $\{0,-0.05$ $,...,-1.4\}$ &  $\{0,-0.05, $ $...,-2\}$\\ %[3pt]
+%            $2^{nd}$ order $Q'$, $Q''$ [$10^2$]  & $61 \pm 0.5$ & $-5.5 \pm 1.0$  \\ %[3pt]
+%            $3^{rd}$ order $Q'$, $Q'''$ [$10^4$]  & $-54 \pm 1.6$ & $33 \pm 2.7$ \\ %[3pt]
+%        \bottomrule
+%    \end{tabular}
+%    \label{t1}
+% \end{table}
+
+Measurements and simulations for the horizontal plane are shown in Fig.~\ref{fig:QPH}. The first set of measurements was conducted with $2.8\cdot 10^{10}$~p/b. However, for $Q'_H <-0.6$, the instability exponential growth rate was heavily degraded and the head-tail monitor could not capture the mode-zero motion. To enhance the amplitude of the bunch's centroid motion, a second set of measurements were conducted at higher intensity $8.5\cdot 10^{10}$, where the instability could be observed up to $Q'_H = -1.4$. Simulations using the linear ($Q'',\ Q''' = 0$) and non-linear chromaticity models are shown in dotted and solid lines, respectively, the latter having a stronger impact in the lower intensity set of results. The shaded area on the simulation curves shows the uncertainty of the MWFT's linear fit that yields the growth rate.
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics*[width=\columnwidth]{THAFP01f4.pdf}
+   \caption{Comparison of PyHEADTAIL simulations with measurements for the horizontal plane.}
+   \label{fig:QPH}
+\end{figure}
+
+For the vertical plane, the new set of measurements taken in 2023 and previous 2022 measurements are compared with simulations in Fig.~\ref{fig:QPV}. Two sets of finer scans were performed over different days, to confirm the results on the high chromatic frequency range. The discrepancy around 2.0 GHz is confirmed and hints to a possible impedance contribution that is not present in the current impedance model. Such an impedance could be modeled by a broad-band resonator with $R_s/Q = 2\cdot 10^5$ $\Omega$ located at a frequency around $f_R = 2.3$ GHz, as introduced in \cite{delafuente:ipac23-wepl155}.
+
+\begin{figure}[!htb]
+   \centering
+   \includegraphics*[width=\columnwidth]{THAFP01f5.pdf}
+   \caption{Comparison of PyHEADTAIL simulations with measurements for the vertical plane.}
+   \label{fig:QPV}
+\end{figure}
+
+\section{CONCLUSIONS}
+
+As part of the LHC-LIU initiative, a further benchmarking of the current transverse SPS impedance model was conducted through reference impedance measurements of the mode-zero Head-Tail instability in both transverse planes, extending to high chromatic frequencies with the Q26 optics. To address the uncertainty of negative chromaticity values, we employed a 2D Fourier analysis to measure the head-tail phase shift. Comparing our measurements with PyHEADTAIL simulations, incorporating the latest Q26 transverse wake and non-linear chromaticity model, we found good agreement in the horizontal plane. However, in the vertical plane, measurements confirmed a discrepancy around 2.0 GHz, consistent with previous findings \cite{delafuente:ipac23-wepl155}. Future work will involve dedicated studies aimed at refining the existing impedance model in the high-frequency regime.
+
+\bibliography{THAFP01}
+\bibliographystyle{ieeetr}
+
+
+\end{document}
